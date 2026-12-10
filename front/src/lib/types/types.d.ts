@@ -1,0 +1,34 @@
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface RegisterRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  phoneNumber: string;
+}
+
+export interface AuthResponse {
+  accessToken: string;
+  userId: string;
+  fullName: string;
+  email: string;
+  role: string;
+}
+
+export interface AuthUser {
+  userId: string;
+  fullName: string;
+  email: string;
+}
+
+export interface AuthContextType {
+  user: AuthUser | null;
+  isAuthenticated: boolean;
+  login: (data: LoginRequest) => Promise<void>;
+  register: (data: RegisterRequest) => Promise<void>;
+  logout: () => void;
+}
