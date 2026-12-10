@@ -1,0 +1,117 @@
+
+# ==========================================
+# General
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+secrets.json
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# ==========================================
+# Node.js / React / Vite
+# ==========================================
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.next/
+out/
+.turbo/
+.eslintcache
+.npm/
+*.tsbuildinfo
+
+# Package manager
+.pnpm-store/
+.yarn/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ==========================================
+# Visual Studio / VS Code
+# ==========================================
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ==========================================
+# .NET / ASP.NET Core
+# ==========================================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+
+*.dll
+*.exe
+*.pdb
+*.cache
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# ==========================================
+# Entity Framework
+# ==========================================
+*.db
+*.db-shm
+*.db-wal
+
+# ==========================================
+# Docker
+# ==========================================
+.docker/
+
+# ==========================================
+# OS Files
+# ==========================================
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.orig
+*.rej
+*.stackdump
