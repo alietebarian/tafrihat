@@ -1,7 +1,7 @@
 import React from 'react'
 
 export default function HomePage() {
-  console.log(localStorage.getItem('user'));
+  console.log(sessionStorage.getItem('user'));
   
   return (
     <div>HomePage</div>

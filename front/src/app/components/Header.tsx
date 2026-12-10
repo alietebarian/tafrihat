@@ -22,6 +22,10 @@ function Header() {
 
   const [isCityModalOpen, setIsCityModalOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("همه شهرهای ایران");
+  const userToken = sessionStorage.getItem("user")
+  const user = userToken ? JSON.parse(userToken) : null
+
+  
 
   return (
     <>
@@ -87,18 +91,9 @@ function Header() {
                 </button>
               </div>
             </div>
-
-            {/* Actions */}
+            
             <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                aria-label="سبد خرید"
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600 text-white transition hover:bg-rose-700 active:scale-95"
-              >
-                <ShoppingBasket size={21} />
-              </button>
-
-              <Link to='/login'>
+              <Link to="/login">
                 <button
                   type="button"
                   aria-label="حساب کاربری"
@@ -107,6 +102,27 @@ function Header() {
                   <UserRound size={21} />
                 </button>
               </Link>
+
+              {userToken ? (
+                <button
+                  type="button"
+                  aria-label="حساب کاربری"
+                  className="flex h-10 items-center gap-2 rounded-xl bg-rose-600 px-3 text-white transition hover:bg-rose-700 active:scale-95"
+                >
+                  <UserRound size={18} className="shrink-0" />
+                  <span className="max-w-[120px] truncate text-sm font-medium">
+                    {user?.fullName}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  aria-label="سبد خرید"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600 text-white transition hover:bg-rose-700 active:scale-95"
+                >
+                  <ShoppingBasket size={21} />
+                </button>
+              )}
             </div>
           </div>
         </div>
