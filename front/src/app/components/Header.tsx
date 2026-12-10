@@ -1,0 +1,105 @@
+import { Link } from "react-router-dom";
+import {
+  ShoppingBasket,
+  UserRound,
+  Search,
+  MapPin,
+  ChevronDown,
+  Phone,
+  Grid2X2,
+  House,
+  ChevronUp,
+} from "lucide-react";
+import { useState } from "react";
+
+function Header() {
+  const headerLinks = [
+    { name: "صفحه اصلی", link: "/", icon: <House size={18} /> },
+    { name: "لیست تفریحات", link: "/activities", icon: <Grid2X2 size={18} /> },
+    { name: "تماس با ما", link: "/contact", icon: <Phone size={18} /> },
+  ];
+
+  const [openMap, setOpenMap] = useState(false)
+
+  return (
+    <header
+      className="sticky top-0 z-50 w-full bg-white shadow-[0_3px_10px_rgba(0,0,0,0.12)]"
+      dir="rtl"
+    >
+      <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-3 px-4">
+        {/* ===== سمت راست: لوگو + ناوبری ===== */}
+        <div className="flex min-w-0 items-center gap-6">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="shrink-0 text-2xl font-black text-orange-600 transition hover:text-orange-700"
+          >
+            تفریح
+          </Link>
+
+          {/* Navigation */}
+          <nav className="hidden items-center gap-6 lg:flex">
+            {headerLinks.map((item) => (
+              <Link
+                key={item.link}
+                to={item.link}
+                className="flex items-center gap-1.5 whitespace-nowrap text-sm text-slate-700 transition hover:text-orange-600"
+              >
+                {item.icon}
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        {/* ===== سمت چپ: جستجو + اکشن‌ها ===== */}
+        <div className="flex min-w-0 items-center gap-2">
+          {/* Search (فقط دسکتاپ/تبلت) */}
+          <div className="hidden w-full max-w-[350px] md:block">
+            <div className="flex h-11 w-full items-center gap-2 rounded-full bg-slate-100 px-3 transition focus-within:bg-slate-50 focus-within:ring-2 focus-within:ring-orange-200">
+              <Search size={20} className="shrink-0 text-slate-600" />
+
+              <input
+                type="text"
+                placeholder="جستجو در همه شهرهای ایران ..."
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
+              />
+
+              <button
+                type="button"
+                className="flex shrink-0 items-center gap-1 text-xs text-slate-600 transition hover:text-orange-600"
+                onClick={() => setOpenMap(!openMap)}
+              >
+                {
+                  openMap ? <ChevronUp size={15}/> : <ChevronDown size={15}/>
+                }
+                <MapPin size={16}/>
+              </button>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              aria-label="سبد خرید"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600 text-white transition hover:bg-rose-700 active:scale-95"
+            >
+              <ShoppingBasket size={21} />
+            </button>
+
+            <button
+              type="button"
+              aria-label="حساب کاربری"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition hover:bg-slate-200 active:scale-95"
+            >
+              <UserRound size={21} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default Header;
