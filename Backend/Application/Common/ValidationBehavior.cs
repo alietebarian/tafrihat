@@ -19,8 +19,6 @@ public class ValidationBehavior<TRequest, TResponse>
         RequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
-        Console.WriteLine($"ValidationBehavior: {typeof(TRequest).Name}");
-        Console.WriteLine($"Validator Count: {_validators.Count()}");
 
         var context = new ValidationContext<TRequest>(request);
 
@@ -31,9 +29,6 @@ public class ValidationBehavior<TRequest, TResponse>
             var result = await validator.ValidateAsync(
                 context,
                 cancellationToken);
-            Console.WriteLine($"Validator: {validator.GetType().Name}");
-            Console.WriteLine($"IsValid: {result.IsValid}");
-            Console.WriteLine($"Errors: {result.Errors.Count}");
 
             failures.AddRange(result.Errors);
         }
