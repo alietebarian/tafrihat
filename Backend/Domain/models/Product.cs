@@ -4,7 +4,6 @@ public class Product
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Image { get; set; } = null!;
     public List<string>? ImageList { get; set; }
-    public string Produc { get; set; } = null!;
     public string Title { get; set; } = null!;
     public string Description { get; set; } = null!;
     public Guid CategoryId { get; set; }
