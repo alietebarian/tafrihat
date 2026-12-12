@@ -8,8 +8,10 @@ public class AppDbContext : IdentityDbContext<User>
 {
     public AppDbContext(DbContextOptions opt) : base(opt)
     {
-        
     }
+
+    public DbSet<Category> Categories { get; set; }
+    public DbSet<Product> Products { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

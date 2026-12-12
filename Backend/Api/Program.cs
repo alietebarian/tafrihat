@@ -1,3 +1,4 @@
+using Application;
 using Application.Common;
 using Application.Features.Auth.Login;
 using Application.Interfaces;
@@ -17,11 +18,6 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-
-builder.Services.AddMediatR(cfg =>
-{
-    cfg.RegisterServicesFromAssemblyContaining<LoginHandler>();
-});
 
 builder.Services.AddOpenApi();
 
@@ -86,6 +82,7 @@ builder.Services
     });
 JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 builder.Services.AddInfrastructure();
+builder.Services.AddApplication();
 builder.Services.AddAuthorization();
 builder.Services
     .AddIdentityCore<User>(options => { })
