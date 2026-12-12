@@ -1,0 +1,37 @@
+﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Persistence;
+
+namespace Application.Features.Product.EditProduct;
+
+public class EditProductHandler : IRequestHandler<EditProductCommand>
+{
+    private readonly AppDbContext _context;
+
+    public EditProductHandler(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task Handle(EditProductCommand request, CancellationToken cancellationToken)
+    {
+        var product = await _context.Products.FindAsync(request.Id, cancellationToken)
+            ?? throw new Exception("Product not found");
+
+        var categoryExists = await _context.Categories
+            .AnyAsync(x => x.Id == request.CategoryId, cancellationToken);
+
+        if(!categoryExists)
+            throw new Exception("Category not found");
+
+        product.Image = request.Image;
+        product.Title = request.Title;
+        product.Description = request.Description;
+        product.CategoryId = request.CategoryId;
+        product.Price = request.Price;
+        product.HasDiscount = request.HasDiscount;
+        product.DiscountPrice = request.DiscountPrice;
+
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+}
