@@ -32,3 +32,9 @@ export interface AuthContextType {
   register: (data: RegisterRequest) => Promise<void>;
   logout: () => void;
 }
+
+export interface Category {
+  id: number;
+  img: string;
+  title: string;
+}
