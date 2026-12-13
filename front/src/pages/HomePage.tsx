@@ -1,9 +1,11 @@
 import React from 'react'
+import HomePagePoster from '../app/components/HomePagePoster'
 
 export default function HomePage() {
-  console.log(sessionStorage.getItem('user'));
   
   return (
-    <div>HomePage</div>
+    <div>
+      <HomePagePoster/>
+    </div>
   )
 }
