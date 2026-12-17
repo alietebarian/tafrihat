@@ -4,6 +4,8 @@ import HomePage from '../../pages/HomePage'
 import LoginPage from '../../pages/LoginPage'
 import RegisterPage from '../../pages/RegisterPage'
 import AuthLayout from '../layout/AuthLayout'
+import ProtectedRootes from './ProtectedRootes'
+import Cart from '../../pages/Cart'
 
 export default function AppRoutes() {
     return (
@@ -17,6 +19,11 @@ export default function AppRoutes() {
             <Route element={<AuthLayout />}>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+            </Route>
+
+            {/* private routes */}
+            <Route element={<ProtectedRootes/>}>
+                <Route path="/cart" element={<Cart />} />
             </Route>
         </Routes>
     )

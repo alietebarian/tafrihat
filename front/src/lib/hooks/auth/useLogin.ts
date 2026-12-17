@@ -2,10 +2,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import authService from "../../api/authService";
 import type { AuthUser, LoginRequest } from "../../types/types";
+import { useAuth } from "../../../features/context/useAuth";
 
 
 const useLogin = () => {
   const queryClient = useQueryClient();
+  const { login } = useAuth()
 
   return useMutation({
     mutationFn: (data: LoginRequest) => authService.Login(data),
@@ -15,11 +17,10 @@ const useLogin = () => {
         userId: data.userId,
         fullName: data.fullName,
         email: data.email,
+        role: data.role
       };
 
-      sessionStorage.setItem("accessToken", data.accessToken);
-
-      sessionStorage.setItem("user", JSON.stringify(user));
+      login(data.accessToken, user)
 
       queryClient.setQueryData(["currentUser"], user);
     },
