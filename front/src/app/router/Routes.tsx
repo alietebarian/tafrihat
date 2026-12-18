@@ -6,6 +6,7 @@ import RegisterPage from '../../pages/RegisterPage'
 import AuthLayout from '../layout/AuthLayout'
 import ProtectedRootes from './ProtectedRootes'
 import Cart from '../../pages/Cart'
+import Profile from '../../pages/Profile'
 
 export default function AppRoutes() {
     return (
@@ -24,6 +25,7 @@ export default function AppRoutes() {
             {/* private routes */}
             <Route element={<ProtectedRootes/>}>
                 <Route path="/cart" element={<Cart />} />
+                <Route path='/profile' element={<Profile/>}/>
             </Route>
         </Routes>
     )

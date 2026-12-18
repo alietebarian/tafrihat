@@ -35,7 +35,7 @@ export interface AuthContextType {
 }
 
 export interface Category {
-  id: number;
-  img: string;
-  title: string;
+  id: string;
+  categoryName: string;
+  status: number;
 }

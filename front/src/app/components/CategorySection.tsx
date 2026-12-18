@@ -1,18 +1,26 @@
 // import { getCategories } from '../services/categoryService'
 import CategoryList from './CategoryList'
 import CategoryCard from './CategoryCard'
-import { getCategories } from '../../lib/api/categoryService'
+import { useCategory } from '../../lib/hooks/category/useCategory'
 
-export default async function CategorySection() {
-    const categories = await getCategories()
+export default function CategorySection() {
+    const { categories, loadingCategories, errorLoadingCategories } = useCategory()
 
     return (
         <CategoryList title="دسته بندی تفریحات" hasSwapper>
-            {categories.map((category) => (
+            {
+                loadingCategories && (
+                    <p className="my-6">در حال بارگذاری...</p>
+                )
+            }
+
+            {errorLoadingCategories && <p>خطا در دریافت دسته‌بندی‌ها</p>}
+
+            {categories?.map((category) => (
                 <CategoryCard
                     key={category.id}
-                    img={category.img}
-                    title={category.title}
+                    img={category.categoryName}
+                    title={category.categoryName}
                 />
             ))}
         </CategoryList>

@@ -15,18 +15,30 @@ import {
 import { useState } from "react";
 import CitySelectorModal from "./CitySelectorModal";
 import { useAuth } from "../../features/context/useAuth";
+import { CgProfile } from "react-icons/cg";
 
 function Header() {
-  const headerLinks = [
-    { name: "صفحه اصلی", link: "/", icon: <House size={18} /> },
-    { name: "لیست تفریحات", link: "/activities", icon: <Grid2X2 size={18} /> },
-    { name: "تماس با ما", link: "/contact", icon: <Phone size={18} /> },
-  ];
 
   const [isCityModalOpen, setIsCityModalOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("همه شهرهای ایران");
 
   const { isAuthenticated, user, logout } = useAuth();
+  const headerLinks = [
+    { name: "صفحه اصلی", link: "/", icon: <House size={18} /> },
+    { name: "لیست تفریحات", link: "/activities", icon: <Grid2X2 size={18} /> },
+
+    ...(isAuthenticated
+      ? [
+        {
+          name: "پروفایل",
+          link: "/profile",
+          icon: <CgProfile size={18} />,
+        },
+      ]
+      : []
+    ),
+    { name: "تماس با ما", link: "/contact", icon: <Phone size={18} /> }
+  ];
 
   return (
     <>
