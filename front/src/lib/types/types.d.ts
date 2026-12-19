@@ -39,3 +39,15 @@ export interface Category {
   categoryName: string;
   status: number;
 }
+
+export interface Product {
+  id: string;
+  image: string;
+  title: string;
+  description: string;
+  productName: string;
+  categoryId: string;
+  price: number;
+  hasDiscount: boolean;
+  discountPrice: number;
+}

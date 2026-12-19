@@ -6,16 +6,11 @@ import { useCategory } from '../../lib/hooks/category/useCategory'
 export default function CategorySection() {
     const { categories, loadingCategories, errorLoadingCategories } = useCategory()
 
+    if (loadingCategories) return <p className="my-6">در حال بارگذاری...</p>
+    if (errorLoadingCategories) return <p>خطا در دریافت دسته‌بندی‌ها</p>
+
     return (
         <CategoryList title="دسته بندی تفریحات" hasSwapper>
-            {
-                loadingCategories && (
-                    <p className="my-6">در حال بارگذاری...</p>
-                )
-            }
-
-            {errorLoadingCategories && <p>خطا در دریافت دسته‌بندی‌ها</p>}
-
             {categories?.map((category) => (
                 <CategoryCard
                     key={category.id}

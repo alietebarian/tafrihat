@@ -63,7 +63,6 @@ export default function CategoryList({
             {/* Content */}
             {hasSwapper ? (
                 <Swiper
-                    dir="rtl"
                     slidesPerView="auto"
                     spaceBetween={16}
                     watchOverflow
