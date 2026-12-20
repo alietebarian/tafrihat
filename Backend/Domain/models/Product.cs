@@ -11,4 +11,6 @@ public class Product
     public int Price { get; set; }
     public bool HasDiscount { get; set; } = false;
     public int? DiscountPrice { get; set; }
+    public Guid? ComplexId { get; set; }
+    public Complex? Complex { get; set; }
 }
