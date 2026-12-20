@@ -16,6 +16,8 @@ export default function ComplexSection() {
         return shuffledComplex.slice(0, 4)
     }, [shuffledComplex])    
 
+    console.log(complexess);
+    
 
     if (loadingComplexes)
         return (
