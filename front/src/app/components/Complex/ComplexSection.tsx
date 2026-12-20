@@ -14,9 +14,7 @@ export default function ComplexSection() {
 
     const complexess = useMemo(() => {
         return shuffledComplex.slice(0, 4)
-    }, [shuffledComplex])    
-
-    console.log(complexess);
+    }, [shuffledComplex])
     
 
     if (loadingComplexes)

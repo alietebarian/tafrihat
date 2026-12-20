@@ -32,8 +32,14 @@ public class CreateProductHandler : IRequestHandler<CreateProductCommand, Guid>
             ComplexId = complex.Id,
             Price = request.Price,
             HasDiscount = request.HasDiscount,
-            DiscountPrice = request.DiscountPrice
+            //DiscountPrice = request.DiscountPrice
         };
+
+        if (product.HasDiscount == false)
+            product.DiscountPrice = 0;
+        else
+            product.DiscountPrice = request.DiscountPrice;
+            
 
         await _context.Products.AddAsync(product);
         await _context.SaveChangesAsync(cancellationToken);
