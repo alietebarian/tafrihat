@@ -25,6 +25,8 @@ public class GetProductsHandler : IRequestHandler<GetProductQuery, List<GetProdu
                 Description = x.Description,
                 CategoryId = x.CategoryId,
                 CategoryName = x.Category.CategoryName,
+                ComplexId = x.ComplexId,
+                ComplexTitle = x.Complex != null ? x.Complex.Title : null,
                 Price = x.Price,
                 HasDiscount = x.HasDiscount,
                 DiscountPrice = x.DiscountPrice

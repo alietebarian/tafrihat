@@ -42,6 +42,7 @@ public class ProductController : BaseApiController
             dto.Description,
             dto.Price,
             dto.CategoryName,
+            dto.ComplexTitle,
             dto.HasDiscount,
             dto.DiscountPrice
         );
@@ -60,6 +61,7 @@ public class ProductController : BaseApiController
             dto.Title,
             dto.Description,
             dto.CategoryId,
+            dto.ComplexId,
             dto.Price,
             dto.HasDiscount,
             dto.DiscountPrice

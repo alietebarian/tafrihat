@@ -6,6 +6,7 @@ public class CreateProductDto
     public string Title { get; set; } = null!;
     public string Description { get; set; } = null!;
     public string CategoryName { get; set; } = null!;
+    public string ComplexTitle { get; set; } = null!;
     public int Price { get; set; }
     public bool HasDiscount { get; set; } = false;
     public int? DiscountPrice { get; set; }

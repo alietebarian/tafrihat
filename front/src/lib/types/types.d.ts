@@ -47,6 +47,8 @@ export interface Product {
   description: string;
   productName: string;
   categoryId: string;
+  complexId?: string | null;
+  complexTitle?: string | null;
   price: number;
   hasDiscount: boolean;
   discountPrice: number;

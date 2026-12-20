@@ -8,6 +8,7 @@ public record EditProductCommand(
     string Title,
     string Description,
     Guid CategoryId,
+    Guid? ComplexId,
     int Price,
     bool HasDiscount,
     int? DiscountPrice

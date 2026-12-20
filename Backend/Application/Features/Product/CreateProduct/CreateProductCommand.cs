@@ -8,6 +8,7 @@ public record CreateProductCommand(
     string Description,
     int Price,
     string CategoryName,
+    string ComplexTitle,
     bool HasDiscount,
     int? DiscountPrice
 ) : IRequest<Guid>;

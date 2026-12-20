@@ -19,12 +19,17 @@ public class CreateProductHandler : IRequestHandler<CreateProductCommand, Guid>
             .FirstOrDefaultAsync(x => x.CategoryName.ToLower() == request.CategoryName.ToLower(), cancellationToken)
                 ?? throw new Exception("Category not found");
 
+        var complex = await _context.Complexs
+            .FirstOrDefaultAsync(x => x.Title.ToLower() == request.ComplexTitle.ToLower(), cancellationToken)
+                ?? throw new Exception("Complex not found");
+
         var product = new Domain.models.Product
         {
             Image = request.Image,
             Title = request.Title,
             Description = request.Description,
             CategoryId = category.Id,
+            ComplexId = complex.Id,
             Price = request.Price,
             HasDiscount = request.HasDiscount,
             DiscountPrice = request.DiscountPrice
