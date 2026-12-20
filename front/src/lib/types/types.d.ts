@@ -51,3 +51,12 @@ export interface Product {
   hasDiscount: boolean;
   discountPrice: number;
 }
+
+export interface Complex {
+  id: string;
+  image: string;
+  title: string;
+  city: string;
+  description: string;
+  products: Product[];
+}

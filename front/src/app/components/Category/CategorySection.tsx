@@ -1,7 +1,7 @@
 // import { getCategories } from '../services/categoryService'
 import CategoryList from './CategoryList'
 import CategoryCard from './CategoryCard'
-import { useCategory } from '../../lib/hooks/category/useCategory'
+import { useCategory } from '../../../lib/hooks/category/useCategory'
 
 export default function CategorySection() {
     const { categories, loadingCategories, errorLoadingCategories } = useCategory()

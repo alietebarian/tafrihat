@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useProduct } from '../../lib/hooks/product/useProduct'
+import { useProduct } from '../../../lib/hooks/product/useProduct'
 import ProductList from './ProductList'
 import { PiNewspaperThin } from 'react-icons/pi'
 import ProductCard from './ProductCard'
@@ -47,7 +47,7 @@ export default function ProductSection() {
         )
 
     return (
-        <>
+        <div className="flex flex-col gap-6 ">
             <ProductList title="جدیدترین تفریحات" icon={<PiNewspaperThin />}>
                 {newProducts.map((product) => (
                     <ProductCard key={product.id} {...product} />
@@ -65,6 +65,6 @@ export default function ProductSection() {
                     <ProductCard key={product.id} {...product} />
                 ))}
             </ProductList>
-        </>
+        </div>
     )
 }
