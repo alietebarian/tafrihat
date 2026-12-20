@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import HomePagePoster from '../app/components/HomePagePoster'
 import CategorySection from '../app/components/CategorySection'
+import ProductSection from '../app/components/ProductSection'
 
 export default function HomePage() {
   return (
@@ -8,6 +9,7 @@ export default function HomePage() {
       <HomePagePoster />
       <Suspense fallback={<p className="my-6">در حال بارگذاری...</p>}>
         <CategorySection />
+        <ProductSection/>
       </Suspense>
     </div>
   )
