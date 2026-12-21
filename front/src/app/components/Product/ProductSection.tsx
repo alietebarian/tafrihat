@@ -3,9 +3,11 @@ import { useProduct } from '../../../lib/hooks/product/useProduct'
 import ProductList from './ProductList'
 import { PiNewspaperThin } from 'react-icons/pi'
 import ProductCard from './ProductCard'
+import { useNavigate } from 'react-router-dom'
 
 export default function ProductSection() {
     const { errorLoadingProducts, loadingProducts, products } = useProduct()
+    const navigate = useNavigate()
 
     // انتخاب تصادفی محصولات
     const shuffledProducts = useMemo(() => {
@@ -50,19 +52,19 @@ export default function ProductSection() {
         <div className="flex flex-col gap-6 ">
             <ProductList title="جدیدترین تفریحات" icon={<PiNewspaperThin />}>
                 {newProducts.map((product) => (
-                    <ProductCard key={product.id} {...product} />
+                    <ProductCard key={product.id} {...product} selectedProduct={() => navigate(`/products/${product.id}`)} />
                 ))}
             </ProductList>
 
             <ProductList title="تفریحات تخفیف‌دار" icon={<PiNewspaperThin />}>
                 {discountedProducts.map((product) => (
-                    <ProductCard key={product.id} {...product} />
+                    <ProductCard key={product.id} {...product} selectedProduct={() => navigate(`/products/${product.id}`)} />
                 ))}
             </ProductList>
 
             <ProductList title="محبوب‌ترین تفریحات" icon={<PiNewspaperThin />}>
                 {popularProducts.map((product) => (
-                    <ProductCard key={product.id} {...product} />
+                    <ProductCard key={product.id} {...product} selectedProduct={() => navigate(`/products/${product.id}`)} />
                 ))}
             </ProductList>
         </div>

@@ -6,9 +6,7 @@ import ProductCard from '../app/components/Product/ProductCard'
 
 export default function CategoryDetails() {
     const { categoryId } = useParams()
-    const { category, loadingCategory, errorLoadingCategory } = useCategory(categoryId)
-    console.log(category);
-    
+    const { category, loadingCategory, errorLoadingCategory } = useCategory(categoryId)    
     
     return (
         <div>

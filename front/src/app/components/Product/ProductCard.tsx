@@ -4,6 +4,7 @@ interface ProductCardProps {
   price: number
   hasDiscount: boolean
   discountPrice?: number // درصد تخفیف
+  selectedProduct?: () => void
 }
 
 const formatPrice = (value: number) =>
@@ -15,12 +16,13 @@ export default function ProductCard({
   price,
   hasDiscount,
   discountPrice,
+  selectedProduct
 }: ProductCardProps) {
   const showDiscount = hasDiscount && discountPrice != null && discountPrice > 0
   const finalPrice = showDiscount ? price - price * (discountPrice / 100) : price
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="group cursor-pointer flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" onClick={selectedProduct}>
       {/* تصویر */}
       <div className="relative aspect-square overflow-hidden bg-gray-100">
         <img

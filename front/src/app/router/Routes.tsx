@@ -8,6 +8,7 @@ import ProtectedRootes from './ProtectedRootes'
 import Cart from '../../pages/Cart'
 import Profile from '../../pages/Profile'
 import CategoryDetails from '../../pages/CategoryDetails'
+import ProductDetails from '../../pages/ProductDetails'
 
 export default function AppRoutes() {
     return (
@@ -16,6 +17,7 @@ export default function AppRoutes() {
             <Route element={<MainLayoute />}>
                 <Route path='/' element={<HomePage />} />
                 <Route path='/categories/:categoryId' element={<CategoryDetails />} />
+                <Route path='/products/:productId' element={<ProductDetails />} />
             </Route>
 
             {/* Authentication */}
