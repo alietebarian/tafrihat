@@ -3,7 +3,7 @@ import agent from "../../api/axios"
 import type { Complex } from "../../types/types"
 
 
-export const useComplex = () => {
+export const useComplex = (complexId?: string) => {
     const { data: complexes, isLoading: loadingComplexes, isError: errorLoadingComplexes } = useQuery<Complex[]>({
         queryKey: ["complex"],
         queryFn: async () => {
@@ -12,9 +12,25 @@ export const useComplex = () => {
         }
     })
 
+    const {
+      data: complex,
+      isLoading: loadingComplex,
+      isError: errorLoadingComplex,
+    } = useQuery<Complex>({
+      queryKey: ["complex", complexId],
+      queryFn: async () => {
+        const response = await agent.get(`/complex/${complexId}`);
+        return response.data;
+      },
+      enabled: !!complexId,
+    });
+
     return {
       complexes,
       loadingComplexes,
       errorLoadingComplexes,
+      complex,
+      loadingComplex,
+      errorLoadingComplex
     };
 }

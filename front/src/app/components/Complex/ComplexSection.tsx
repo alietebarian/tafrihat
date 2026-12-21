@@ -2,9 +2,11 @@ import { useComplex } from '../../../lib/hooks/complex/useComplex'
 import ComplexList from './ComplexList'
 import ComplexCard from './ComplexCard'
 import { useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export default function ComplexSection() {
     const { complexes, errorLoadingComplexes, loadingComplexes } = useComplex()
+    const navigate = useNavigate()
 
     const shuffledComplex = useMemo(() => {
             if (!complexes) return []
@@ -41,6 +43,7 @@ export default function ComplexSection() {
                     image={complex.image}
                     productsCount={complex.products.length}
                     title={complex.title}
+                    selectedComplex={() => navigate(`/complex/${complex.id}`)}
                 />
             ))}
         </ComplexList>

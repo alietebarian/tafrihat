@@ -9,6 +9,7 @@ import Cart from '../../pages/Cart'
 import Profile from '../../pages/Profile'
 import CategoryDetails from '../../pages/CategoryDetails'
 import ProductDetails from '../../pages/ProductDetails'
+import ComplexDetails from '../../pages/ComplexDetails'
 
 export default function AppRoutes() {
     return (
@@ -18,6 +19,7 @@ export default function AppRoutes() {
                 <Route path='/' element={<HomePage />} />
                 <Route path='/categories/:categoryId' element={<CategoryDetails />} />
                 <Route path='/products/:productId' element={<ProductDetails />} />
+                <Route path='/complex/:complexId' element={<ComplexDetails />} />
             </Route>
 
             {/* Authentication */}

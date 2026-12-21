@@ -5,6 +5,7 @@ interface ComplexCardProps {
   title: string
   productsCount: number
   city: string
+  selectedComplex?: () => void
 }
 
 export default function ComplexCard({
@@ -12,9 +13,10 @@ export default function ComplexCard({
   title,
   productsCount,
   city,
+  selectedComplex
 }: ComplexCardProps) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="group cursor-pointer relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" onClick={selectedComplex}>
       {/* تصویر */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
         <img
