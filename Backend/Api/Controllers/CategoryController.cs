@@ -2,6 +2,7 @@
 using Application.Features.Category.DeleteCategory;
 using Application.Features.Category.EditCategory;
 using Application.Features.Category.GetCategories;
+using Application.Features.Category.GetCategoryDetails;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,6 +22,14 @@ public class CategoryController : BaseApiController
     {
         var categories = await _mediator.Send(new GetCategoriesCommand());
         return Ok(categories);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetCategoryDetails(Guid id)
+    {
+        var result = await _mediator.Send(new GetCategoryDetailsQuery(id));
+
+        return Ok(result);
     }
 
     [HttpPost]

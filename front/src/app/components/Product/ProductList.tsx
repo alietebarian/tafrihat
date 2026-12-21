@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react'
 
 interface ProductListProps {
-  title: string
-  icon: ReactNode
+  title?: string
+  icon?: ReactNode
   children: ReactNode
 }
 

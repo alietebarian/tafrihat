@@ -16,8 +16,14 @@ public class GetCategoriesHandler : IRequestHandler<GetCategoriesCommand, List<D
 
     public async Task<List<Domain.models.Category>> Handle(GetCategoriesCommand request, CancellationToken cancellationToken)
     {
-        var categories = await _context.Categories.ToListAsync(cancellationToken);
-
-        return categories;
+        return await _context.Categories
+            .Select(x =>  new Domain.models.Category
+            {
+                Id = x.Id,
+                CategoryName = x.CategoryName,
+                Status = x.Status,
+                Products = x.Products,
+            })
+                .ToListAsync(cancellationToken);
     }
 }

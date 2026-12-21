@@ -38,6 +38,7 @@ export interface Category {
   id: string;
   categoryName: string;
   status: number;
+  products?: Product[];
 }
 
 export interface Product {
@@ -49,6 +50,7 @@ export interface Product {
   categoryId: string;
   complexId?: string | null;
   complexTitle?: string | null;
+
   price: number;
   hasDiscount: boolean;
   discountPrice: number;
@@ -62,3 +64,4 @@ export interface Complex {
   description: string;
   products: Product[];
 }
+
