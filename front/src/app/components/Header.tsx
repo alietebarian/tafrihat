@@ -25,7 +25,7 @@ function Header() {
   const { isAuthenticated, user, logout } = useAuth();
   const headerLinks = [
     { name: "صفحه اصلی", link: "/", icon: <House size={18} /> },
-    { name: "لیست تفریحات", link: "/activities", icon: <Grid2X2 size={18} /> },
+    { name: "لیست تفریحات", link: "/products", icon: <Grid2X2 size={18} /> },
 
     ...(isAuthenticated
       ? [
