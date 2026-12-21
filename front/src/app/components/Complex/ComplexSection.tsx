@@ -17,6 +17,8 @@ export default function ComplexSection() {
     const complexess = useMemo(() => {
         return shuffledComplex.slice(0, 4)
     }, [shuffledComplex])
+
+    const filteredComplex = complexess?.filter((complex) => complex.products.length > 0) ?? []
     
 
     if (loadingComplexes)
@@ -36,7 +38,7 @@ export default function ComplexSection() {
 
     return (
         <ComplexList title="مجموعه‌های گردشگری">
-            {complexess?.map((complex) => (
+            {filteredComplex.map((complex) => (
                 <ComplexCard
                     key={complex.id}
                     city={complex.city}
