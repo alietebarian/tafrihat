@@ -40,11 +40,11 @@ function LoginPage() {
         <div>
             {/* Heading */}
             <div className="mb-8">
-                <span className="inline-flex items-center rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-600">
+                <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-600">
                     خوش آمدید
                 </span>
 
-                <h1 className="mt-4 text-2xl font-black text-slate-800">
+                <h1 className="page-title mt-4">
                     ورود به حساب کاربری
                 </h1>
 
@@ -57,7 +57,7 @@ function LoginPage() {
 
                 {/* Phone */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         ایمیل
                     </label>
 
@@ -75,14 +75,14 @@ function LoginPage() {
                             // pattern="09[0-9]{9}"
                             // maxLength={11}
                             placeholder="test@gmail.com"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-4 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11"
                         />
                     </div>
                 </div>
 
                 {/* Password */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         رمز عبور
                     </label>
 
@@ -98,7 +98,7 @@ function LoginPage() {
                             required
                             minLength={6}
                             placeholder="رمز عبور خود را وارد کنید"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-12 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11 pl-12"
                         />
 
                         <button
@@ -117,14 +117,14 @@ function LoginPage() {
                     <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
                         <input
                             type="checkbox"
-                            className="accent-orange-600"
+                            className="accent-brand-600"
                         />
                         مرا به خاطر بسپار
                     </label>
 
                     <Link
                         to="/forgot-password"
-                        className="text-orange-600 hover:text-orange-700 font-medium"
+                        className="text-brand-600 hover:text-brand-700 font-medium"
                     >
                         فراموشی رمز عبور؟
                     </Link>
@@ -133,7 +133,7 @@ function LoginPage() {
                 {/* Submit */}
                 <button
                     type="submit"
-                    className="w-full h-12 rounded-xl bg-orange-600 text-white font-bold flex items-center justify-center gap-2 transition hover:bg-orange-700 active:scale-[0.99] shadow-lg shadow-orange-600/20"
+                    className="btn-primary h-12 w-full"
                 >
                     <LogIn size={19} />
                     ورود به حساب کاربری
@@ -147,7 +147,7 @@ function LoginPage() {
                     هنوز حساب کاربری ندارید؟
                     <Link
                         to="/register"
-                        className="mr-2 font-bold text-orange-600 hover:text-orange-700"
+                        className="mr-2 font-bold text-brand-600 hover:text-brand-700"
                     >
                         ثبت نام کنید
                     </Link>

@@ -56,11 +56,11 @@ function Footer() {
   };
 
   return (
-    <footer dir="rtl" className="relative bg-[#e5e8f0] text-[#555966]">
+    <footer dir="rtl" className="relative mt-10 border-t border-slate-200 bg-white text-slate-600">
 
       {/* Contact Information */}
-      <div className="border-b border-[#d1d5df] bg-[#d9dce6]">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-5 px-5 py-5 text-sm">
+      <div className="border-b border-slate-200 bg-slate-100">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-5 py-5 text-sm">
 
           {contactItems.map((item, index) => (
             <div
@@ -72,7 +72,7 @@ function Footer() {
               <a
                 href={`tel:${item.value}`}
                 dir="ltr"
-                className="font-medium transition hover:text-orange-600"
+                className="font-medium transition hover:text-brand-600"
               >
                 {item.value}
               </a>
@@ -83,7 +83,7 @@ function Footer() {
       </div>
 
       {/* Footer Content */}
-      <div className="mx-auto max-w-[1200px] px-5 py-7">
+      <div className="mx-auto max-w-6xl px-5 py-7">
 
         {/* Navigation Links */}
         <nav className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-4 text-sm">
@@ -91,7 +91,7 @@ function Footer() {
             <Link
               key={link.to}
               to={link.to}
-              className="whitespace-nowrap transition hover:text-orange-600"
+              className="whitespace-nowrap transition hover:text-brand-600"
             >
               {link.title}
             </Link>
@@ -116,7 +116,7 @@ function Footer() {
         <button
           onClick={scrollToTop}
           aria-label="بازگشت به بالای صفحه"
-          className="fixed bottom-8 left-7 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-[#777a80] text-white shadow-md transition hover:bg-orange-600"
+          className="fixed bottom-8 left-7 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-slate-600 text-white shadow-md transition hover:bg-brand-600"
         >
           <ChevronUp size={20} />
         </button>

@@ -30,10 +30,10 @@ export default function CategoryList({
     }
 
     return (
-        <div dir="rtl" className="my-6 mx-auto w-[80%] rounded-xl border border-gray-200 p-5">
+        <div dir="rtl" className="my-6 w-full rounded-2xl bg-white border border-slate-200 p-5">
             {/* Header */}
             <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-xl font-bold text-gray-800">{title}</h2>
+                <h2 className="text-xl font-bold text-slate-800">{title}</h2>
 
                 {hasSwapper && (
                     <div className="flex gap-2">

@@ -20,7 +20,7 @@ export default function ProductDetails() {
 
     if (loadingProduct)
         return (
-            <p className="py-16 text-center text-gray-500">
+            <p className="py-16 text-center text-slate-500">
                 در حال بارگذاری...
             </p>
         );
@@ -34,7 +34,7 @@ export default function ProductDetails() {
 
     if (!product)
         return (
-            <p className="py-16 text-center text-gray-500">
+            <p className="py-16 text-center text-slate-500">
                 محصول پیدا نشد
             </p>
         );
@@ -60,37 +60,37 @@ export default function ProductDetails() {
         products?.filter((p) => p.id !== product.id).slice(0, 3) ?? [];
 
     return (
-        <div className="py-6">
+        <div className="flex flex-col">
 
             <button
                 onClick={() => navigate(-1)}
-                className="mb-4 cursor-pointer text-sm text-gray-500 hover:text-green-600"
+                className="mb-4 self-start text-sm font-medium text-slate-500 hover:text-brand-600"
             >
                 بازگشت
             </button>
 
             {/* اطلاعات محصول */}
-            <div className="grid gap-8 md:grid-cols-2">
+            <div className="panel grid gap-8 md:grid-cols-2">
 
                 <img
                     src={image}
                     alt={title}
-                    className="aspect-square w-full rounded-2xl bg-gray-100 object-cover"
+                    className="aspect-[4/3] w-full rounded-2xl bg-slate-100 object-cover"
                 />
 
                 <div className="flex flex-col gap-4">
 
-                    <h1 className="text-2xl font-extrabold text-gray-800">
+                    <h1 className="page-title">
                         {title}
                     </h1>
 
-                    <p className="text-gray-600">
+                    <p className="leading-8 text-slate-600">
                         {description || "توضیحاتی برای این محصول موجود نیست."}
                     </p>
 
                     {discount > 0 && (
                         <div className="flex items-center gap-3">
-                            <span className="text-gray-400 line-through">
+                            <span className="text-slate-400 line-through">
                                 {formatPrice(price)}
                             </span>
 
@@ -100,12 +100,12 @@ export default function ProductDetails() {
                         </div>
                     )}
 
-                    <span className="text-2xl font-extrabold text-green-600">
+                    <span className="text-3xl font-black text-brand-700">
                         {formatPrice(finalPrice)}
                     </span>
 
                     <button
-                        className="cursor-pointer rounded-lg bg-green-600 px-6 py-3 text-white hover:bg-green-700"
+                        className="btn-primary mt-auto h-12"
                     >
                         خرید بلیط
                     </button>
@@ -116,12 +116,12 @@ export default function ProductDetails() {
             {/* محصولات مرتبط */}
             <section className="mt-12">
 
-                <h2 className="mb-6 text-xl font-bold text-gray-800">
+                <h2 className="mb-6 text-xl font-bold text-slate-800">
                     تفریحات مرتبط
                 </h2>
 
                 {relatedProducts.length === 0 ? (
-                    <p className="py-8 text-center text-gray-500">
+                    <p className="py-8 text-center text-slate-500">
                         محصول مرتبطی برای نمایش وجود ندارد.
                     </p>
                 ) : (

@@ -43,16 +43,16 @@ function Header() {
   return (
     <>
       <header
-        className="sticky top-0 z-50 w-full bg-white shadow-[0_3px_10px_rgba(0,0,0,0.12)]"
+        className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur"
         dir="rtl"
       >
-        <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-3 px-4">
 
           {/* لوگو و ناوبری */}
           <div className="flex min-w-0 items-center gap-6">
             <Link
               to="/"
-              className="shrink-0 text-2xl font-black text-orange-600 transition hover:text-orange-700"
+              className="shrink-0 text-2xl font-black text-brand-600 transition hover:text-brand-700"
             >
               تفریح
             </Link>
@@ -62,7 +62,7 @@ function Header() {
                 <Link
                   key={item.link}
                   to={item.link}
-                  className="flex items-center gap-1.5 whitespace-nowrap text-sm text-slate-700 transition hover:text-orange-600"
+                  className="flex items-center gap-1.5 whitespace-nowrap text-sm text-slate-700 transition hover:text-brand-600"
                 >
                   {item.icon}
                   {item.name}
@@ -76,7 +76,7 @@ function Header() {
 
             {/* جستجو */}
             <div className="hidden w-full max-w-[350px] md:block">
-              <div className="flex h-11 w-full items-center gap-2 rounded-full bg-slate-100 px-3 transition focus-within:bg-slate-50 focus-within:ring-2 focus-within:ring-orange-200">
+              <div className="flex h-11 w-full items-center gap-2 rounded-full bg-slate-100 px-3 transition focus-within:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-200">
 
                 <Search size={20} className="shrink-0 text-slate-600" />
 
@@ -93,7 +93,7 @@ function Header() {
                 <button
                   type="button"
                   onClick={() => setIsCityModalOpen(true)}
-                  className="flex shrink-0 items-center gap-1 text-xs text-slate-600 transition hover:text-orange-600"
+                  className="flex shrink-0 items-center gap-1 text-xs text-slate-600 transition hover:text-brand-600"
                 >
                   {isCityModalOpen ? (
                     <ChevronUp size={15} />
@@ -118,7 +118,7 @@ function Header() {
                 <>
                   <Link
                     to="/profile"
-                    className="flex h-10 items-center gap-2 rounded-xl bg-rose-600 px-3 text-white transition hover:bg-rose-700 active:scale-95"
+                    className="flex h-10 items-center gap-2 rounded-xl bg-brand-600 px-3 text-white transition hover:bg-brand-700 active:scale-95"
                   >
                     <UserRound size={18} />
 
@@ -132,7 +132,7 @@ function Header() {
                     onClick={logout}
                     aria-label="خروج از حساب کاربری"
                     title="خروج از حساب کاربری"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 text-slate-700 transition hover:bg-slate-300 active:scale-95"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 active:scale-95"
                   >
                     <LogOut size={20} />
                   </button>
@@ -140,7 +140,7 @@ function Header() {
               ) : (
                 <Link
                   to="/login"
-                  className="flex h-10 items-center gap-2 rounded-xl bg-rose-600 px-3 text-white transition hover:bg-rose-700 active:scale-95"
+                  className="flex h-10 items-center gap-2 rounded-xl bg-brand-600 px-3 text-white transition hover:bg-brand-700 active:scale-95"
                 >
                   <UserRound size={19} />
                   <span className="text-sm font-medium">
@@ -153,7 +153,7 @@ function Header() {
               <Link
                 to="/cart"
                 aria-label="سبد خرید"
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 text-slate-700 transition hover:bg-slate-300 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 active:scale-95"
               >
                 <ShoppingBasket size={21} />
               </Link>

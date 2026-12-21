@@ -6,14 +6,11 @@ interface CategoryCardProps {
 
 export default function CategoryCard({ img, title, selectedCategory }: CategoryCardProps) {
     return (
-        <div className="w-full cursor-pointer overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" onClick={selectedCategory}>
-            <div className="flex h-[130px] items-center justify-center bg-gray-100">
-                <span className="text-sm text-gray-400">{img}</span>
-            </div>
-
-            <div className="p-4 text-center">
-                <p className="text-sm font-semibold text-gray-700">{title}</p>
-            </div>
-        </div>
+        <button type="button" className="card items-center gap-3 p-5" onClick={selectedCategory}>
+            <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-brand-50 text-xl font-black text-brand-700">
+                {img.charAt(0)}
+            </span>
+            <span className="text-sm font-bold text-slate-700">{title}</span>
+        </button>
     )
 }

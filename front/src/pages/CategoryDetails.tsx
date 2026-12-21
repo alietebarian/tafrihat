@@ -13,7 +13,7 @@ export default function CategoryDetails() {
             {loadingCategory && <p>در حال بارگذاری...</p>}
             {errorLoadingCategory && <p>خطا در دریافت دسته‌بندی</p>}
             
-            <h2>{category?.categoryName}</h2>
+            <h2 className="page-title mb-4">{category?.categoryName}</h2>
 
             <ProductList >
                 {category?.products?.map((product) => (

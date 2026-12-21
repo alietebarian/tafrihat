@@ -16,9 +16,9 @@ export default function ComplexCard({
   selectedComplex
 }: ComplexCardProps) {
   return (
-    <article className="group cursor-pointer relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" onClick={selectedComplex}>
+    <article className="group card relative cursor-pointer" onClick={selectedComplex}>
       {/* تصویر */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         <img
           src={image}
           alt={title}
@@ -31,8 +31,8 @@ export default function ComplexCard({
 
         {/* بج شهر */}
         {city && (
-          <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-gray-700 shadow backdrop-blur">
-            <MdOutlineLocationOn size={16} className="text-green-600" />
+          <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-700 shadow backdrop-blur">
+            <MdOutlineLocationOn size={16} className="text-brand-600" />
             {city}
           </span>
         )}
@@ -41,13 +41,13 @@ export default function ComplexCard({
       {/* اطلاعات */}
       <div className="flex flex-col gap-2 p-4">
         {title && (
-          <h3 className="line-clamp-1 text-base font-bold text-gray-800">
+          <h3 className="line-clamp-1 text-base font-bold text-slate-800">
             {title}
           </h3>
         )}
 
-        <p className="text-sm text-gray-500">
-          <span className="font-bold text-green-600">
+        <p className="text-sm text-slate-500">
+          <span className="font-bold text-brand-600">
             {productsCount.toLocaleString('fa-IR')}
           </span>{' '}
           تفریح

@@ -64,11 +64,11 @@ function RegisterPage() {
         <div>
             {/* Heading */}
             <div className="mb-7">
-                <span className="inline-flex items-center rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-600">
+                <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-600">
                     به تفریحان بپیوندید
                 </span>
 
-                <h1 className="mt-4 text-2xl font-black text-slate-800">
+                <h1 className="page-title mt-4">
                     ایجاد حساب کاربری
                 </h1>
 
@@ -81,7 +81,7 @@ function RegisterPage() {
 
                 {/* Full Name */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         نام
                     </label>
 
@@ -97,10 +97,10 @@ function RegisterPage() {
                             required
                             minLength={3}
                             placeholder="نام"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-4 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11"
                         />
                     </div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         نام خانوادگی
                     </label>
                     <div className="relative">
@@ -115,14 +115,14 @@ function RegisterPage() {
                             required
                             minLength={3}
                             placeholder="نام خانوادگی"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-4 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11"
                         />
                     </div>
                 </div>
 
                 {/* Phone */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         شماره موبایل
                     </label>
 
@@ -140,14 +140,14 @@ function RegisterPage() {
                             pattern="09[0-9]{9}"
                             maxLength={11}
                             placeholder="09123456789"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-4 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11"
                         />
                     </div>
                 </div>
 
                 {/* email */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         ایمیل
                     </label>
 
@@ -165,14 +165,14 @@ function RegisterPage() {
                             // pattern="09[0-9]{9}"
                             // maxLength={11}
                             placeholder="test@gmail.com"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-4 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11"
                         />
                     </div>
                 </div>
 
                 {/* Password */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         رمز عبور
                     </label>
 
@@ -188,7 +188,7 @@ function RegisterPage() {
                             required
                             minLength={6}
                             placeholder="حداقل ۶ کاراکتر"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-12 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11 pl-12"
                         />
 
                         <button
@@ -204,7 +204,7 @@ function RegisterPage() {
 
                 {/* Confirm Password */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-700">
+                    <label className="label">
                         تکرار رمز عبور
                     </label>
 
@@ -220,7 +220,7 @@ function RegisterPage() {
                             required
                             minLength={6}
                             placeholder="رمز عبور را مجدداً وارد کنید"
-                            className="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-12 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            className="field pr-11 pl-12"
                         />
 
                         <button
@@ -239,12 +239,12 @@ function RegisterPage() {
                     <input
                         type="checkbox"
                         required
-                        className="mt-1 accent-orange-600"
+                        className="mt-1 accent-brand-600"
                     />
 
                     <span>
                         با
-                        <Link to="/rules" className="mx-1 text-orange-600 font-medium">
+                        <Link to="/rules" className="mx-1 text-brand-600 font-medium">
                             قوانین و مقررات
                         </Link>
                         و شرایط استفاده از خدمات تفریحان موافقم.
@@ -254,7 +254,7 @@ function RegisterPage() {
                 {/* Submit */}
                 <button
                     type="submit"
-                    className="w-full h-12 rounded-xl bg-orange-600 text-white font-bold flex items-center justify-center gap-2 transition hover:bg-orange-700 active:scale-[0.99] shadow-lg shadow-orange-600/20"
+                    className="btn-primary h-12 w-full"
                 >
                     <UserPlus size={19} />
                     ایجاد حساب کاربری
@@ -268,7 +268,7 @@ function RegisterPage() {
                     قبلاً ثبت نام کرده‌اید؟
                     <Link
                         to="/login"
-                        className="mr-2 font-bold text-orange-600 hover:text-orange-700"
+                        className="mr-2 font-bold text-brand-600 hover:text-brand-700"
                     >
                         وارد شوید
                     </Link>

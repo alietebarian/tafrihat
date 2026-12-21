@@ -1,3 +1,4 @@
+import { ErrorMessage, Loading } from '../ui/Status'
 import { useMemo } from 'react'
 import { useProduct } from '../../../lib/hooks/product/useProduct'
 import ProductList from './ProductList'
@@ -33,20 +34,8 @@ export default function ProductSection() {
         return shuffledProducts.slice(0, 4)
     }, [shuffledProducts])
 
-    if (loadingProducts)
-        return (
-            <div className="flex items-center justify-center gap-3 py-16 text-gray-500">
-                <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-green-500" />
-                <p>در حال بارگذاری...</p>
-            </div>
-        )
-
-    if (errorLoadingProducts)
-        return (
-            <div className="my-6 rounded-xl border border-red-200 bg-red-50 p-4 text-center text-red-600">
-                خطا در دریافت محصولات
-            </div>
-        )
+    if (loadingProducts) return <Loading />
+    if (errorLoadingProducts) return <ErrorMessage message="خطا در دریافت محصولات" />
 
     return (
         <div className="flex flex-col gap-6 ">

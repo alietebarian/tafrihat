@@ -22,9 +22,9 @@ export default function ProductCard({
   const finalPrice = showDiscount ? price - price * (discountPrice / 100) : price
 
   return (
-    <article className="group cursor-pointer flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" onClick={selectedProduct}>
+    <article className="group card cursor-pointer" onClick={selectedProduct}>
       {/* تصویر */}
-      <div className="relative aspect-square overflow-hidden bg-gray-100">
+      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         <img
           src={image}
           alt={title}
@@ -41,21 +41,21 @@ export default function ProductCard({
 
       {/* اطلاعات */}
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="line-clamp-2 min-h-[3rem] text-base font-bold leading-6 text-gray-800">
+        <h3 className="line-clamp-2 min-h-[3rem] text-base font-bold leading-6 text-slate-800">
           {title}
         </h3>
 
         <div className="mt-auto flex flex-col">
           {showDiscount && (
-            <span className="text-sm text-gray-400 line-through">
+            <span className="text-sm text-slate-400 line-through">
               {formatPrice(price)}
             </span>
           )}
-          <span className="text-lg font-extrabold text-green-600">
-            {formatPrice(finalPrice)}
+          <span className="text-lg font-black text-slate-900">
+            {formatPrice(finalPrice)} <span className="text-xs font-medium text-slate-500">تومان</span>
           </span>
         </div>
-        <button className="mt-4 rounded-lg bg-green-300 px-4 py-2 text-white cursor-pointer hover:bg-red-500">
+        <button type="button" className="btn-primary mt-3 w-full">
           خرید بلیط
         </button>
       </div>

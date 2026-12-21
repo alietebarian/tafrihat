@@ -18,14 +18,14 @@ interface ContactSectionProps {
 
 function ContactSection({ title, icon, image, children }: ContactSectionProps) {
     return (
-        <section className="flex flex-col gap-8 rounded-2xl bg-white p-6 shadow-sm md:flex-row md:p-8">
+        <section className="panel flex flex-col gap-8 md:flex-row">
             {/* در حالت rtl متن سمت راست و تصویر سمت چپ قرار می‌گیرد */}
             <div className="min-w-0 flex-1">
-                <h2 className="flex items-center gap-2 border-b border-gray-200 pb-4 text-xl font-extrabold text-gray-800">
+                <h2 className="flex items-center gap-2 border-b border-slate-200 pb-4 text-xl font-extrabold text-slate-800">
                     <span className="text-2xl">{icon}</span>
                     {title}
                 </h2>
-                <div className="pt-6 leading-8 text-gray-700">{children}</div>
+                <div className="pt-6 leading-8 text-slate-700">{children}</div>
             </div>
 
             <div className="flex items-center justify-center md:w-72">
@@ -37,7 +37,7 @@ function ContactSection({ title, icon, image, children }: ContactSectionProps) {
 
 export default function ContactPage() {
     return (
-        <div dir="rtl" className="flex flex-col gap-4 py-6">
+        <div dir="rtl" className="flex flex-col gap-4">
             <ContactSection title="ارتباط با ما" icon={<PiHeadset />} image="/images/support.svg">
                 <p>
                     برای ارتباط با ما می‌توانید با شماره‌های زیر تماس بگیرید. در صورت عدم
@@ -47,16 +47,16 @@ export default function ContactPage() {
                 <ul className="my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {phones.map((phone) => (
                         <li key={phone.tel} className="flex flex-wrap items-baseline gap-2">
-                            <a href={`tel:${phone.tel}`} dir="ltr" className="text-lg font-extrabold text-gray-900 hover:text-green-600">
+                            <a href={`tel:${phone.tel}`} dir="ltr" className="text-lg font-extrabold text-slate-900 hover:text-brand-600">
                                 {phone.number}
                             </a>
-                            <span className="text-xs text-gray-500">{phone.label}</span>
+                            <span className="text-xs text-slate-500">{phone.label}</span>
                         </li>
                     ))}
                 </ul>
 
                 <p>
-                    تیم ما از ساعت <strong className="text-red-500">۰۹:۰۰ تا ۲۳:۵۹</strong> آماده
+                    تیم ما از ساعت <strong className="text-brand-700">۰۹:۰۰ تا ۲۳:۵۹</strong> آماده
                     پاسخگویی به شماست.
                 </p>
                 <p className="mt-3">
@@ -66,11 +66,11 @@ export default function ContactPage() {
 
             <ContactSection title="آدرس" icon={<PiMapPin />} image="/images/building.svg">
                 <p>آدرس دفتر خود را اینجا بنویسید.</p>
-                <div className="mt-4 space-y-2 text-sm text-gray-500">
+                <div className="mt-4 space-y-2 text-sm text-slate-500">
                     <p>این دفتر فقط برای امور اداری است و هیچ تفریحی در این مکان انجام نمی‌شود.</p>
                     <p>
                         برای مشاهده مجوزها{' '}
-                        <a href="#" className="text-blue-600 hover:underline">اینجا کلیک کنید</a>.
+                        <a href="#" className="text-brand-600 hover:underline">اینجا کلیک کنید</a>.
                     </p>
                 </div>
             </ContactSection>

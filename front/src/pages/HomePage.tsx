@@ -6,7 +6,7 @@ import ComplexSection from '../app/components/Complex/ComplexSection'
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-col gap-4">
       <HomePagePoster />
       <Suspense fallback={<p className="my-6">در حال بارگذاری...</p>}>
         <CategorySection />

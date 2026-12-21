@@ -100,7 +100,7 @@ function CitySelectorModal({ isOpen, onClose, onSelect, selectedCity }) {
 
                 {/* ===== جستجو ===== */}
                 <div className="px-4 pt-4 sm:px-6">
-                    <div className="flex h-12 w-full items-center gap-3 rounded-xl bg-slate-100 px-4 transition focus-within:ring-2 focus-within:ring-orange-300">
+                    <div className="flex h-12 w-full items-center gap-3 rounded-xl bg-slate-100 px-4 transition focus-within:ring-2 focus-within:ring-brand-300">
                         <Search size={20} className="shrink-0 text-slate-500" />
                         <input
                             type="text"
@@ -131,7 +131,7 @@ function CitySelectorModal({ isOpen, onClose, onSelect, selectedCity }) {
                             type="button"
                             onClick={() => handleSelect("همه شهرهای ایران")}
                             className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm transition ${activeCity === "همه شهرهای ایران"
-                                    ? "border-orange-400 bg-orange-50 text-orange-700"
+                                    ? "border-brand-400 bg-brand-50 text-brand-700"
                                     : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
                                 }`}
                         >
@@ -146,7 +146,7 @@ function CitySelectorModal({ isOpen, onClose, onSelect, selectedCity }) {
                                 type="button"
                                 onClick={() => handleSelect(city)}
                                 className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm transition ${activeCity === city
-                                        ? "border-orange-400 bg-orange-50 text-orange-700"
+                                        ? "border-brand-400 bg-brand-50 text-brand-700"
                                         : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
                                     }`}
                             >

@@ -8,7 +8,9 @@ export default function MainLayoute() {
           <Header />
 
           <main className="flex-1">
-              <Outlet />
+              <div className="page">
+                  <Outlet />
+              </div>
           </main>
 
           <Footer />

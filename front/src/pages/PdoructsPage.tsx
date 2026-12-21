@@ -9,7 +9,7 @@ export default function ProductsPage() {
     const navigate = useNavigate()
 
     if (loadingCategories)
-        return <p className="py-16 text-center text-gray-500">در حال بارگذاری...</p>
+        return <p className="py-16 text-center text-slate-500">در حال بارگذاری...</p>
 
     if (errorLoadingCategories)
         return <p className="py-16 text-center text-red-600">خطا در دریافت محصولات</p>

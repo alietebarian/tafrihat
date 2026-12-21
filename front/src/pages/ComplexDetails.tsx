@@ -10,19 +10,19 @@ export default function ComplexDetails() {
     const { complex, loadingComplex, errorLoadingComplex } = useComplex(complexId)
 
     if (loadingComplex)
-        return <p className="py-16 text-center text-gray-500">در حال بارگذاری...</p>
+        return <p className="py-16 text-center text-slate-500">در حال بارگذاری...</p>
 
     if (errorLoadingComplex)
         return <p className="py-16 text-center text-red-600">خطا در دریافت مجموعه</p>
 
     if (!complex)
-        return <p className="py-16 text-center text-gray-500">مجموعه پیدا نشد</p>
+        return <p className="py-16 text-center text-slate-500">مجموعه پیدا نشد</p>
 
     return (
         <div className="py-6">
-            <img src={complex.image} alt={complex.title} className="h-64 w-full rounded-2xl bg-gray-100 object-cover md:h-80" />
-            <h1 className="mt-4 text-2xl font-extrabold text-gray-800">{complex.title}</h1>
-            <p className="text-gray-500">{complex.city}</p>
+            <img src={complex.image} alt={complex.title} className="h-64 w-full rounded-2xl bg-slate-100 object-cover md:h-80" />
+            <h1 className="mt-4 page-title">{complex.title}</h1>
+            <p className="text-slate-500">{complex.city}</p>
 
             <ProductList title="تفریحات این مجموعه" icon={<PiNewspaperThin />}>
                 {complex.products?.map((product) => (
@@ -35,7 +35,7 @@ export default function ComplexDetails() {
             </ProductList>
 
             {complex.products?.length === 0 && (
-                <p className="text-center text-gray-500">هنوز تفریحی ثبت نشده است.</p>
+                <p className="text-center text-slate-500">هنوز تفریحی ثبت نشده است.</p>
             )}
         </div>
     )

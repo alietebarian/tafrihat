@@ -1,3 +1,4 @@
+import { ErrorMessage, Loading } from '../ui/Status'
 // import { getCategories } from '../services/categoryService'
 import CategoryList from './CategoryList'
 import CategoryCard from './CategoryCard'
@@ -9,8 +10,8 @@ export default function CategorySection() {
 
     const navigate = useNavigate()
 
-    if (loadingCategories) return <p className="my-6">در حال بارگذاری...</p>
-    if (errorLoadingCategories) return <p>خطا در دریافت دسته‌بندی‌ها</p>
+    if (loadingCategories) return <Loading />
+    if (errorLoadingCategories) return <ErrorMessage message="خطا در دریافت دسته‌بندی‌ها" />
 
     return (
         <CategoryList title="دسته بندی تفریحات" hasSwapper>
