@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom'
 export default function ComplexSection() {
     const { complexes, errorLoadingComplexes, loadingComplexes } = useComplex()
     const navigate = useNavigate()
+    
 
     const shuffledComplex = useMemo(() => {
             if (!complexes) return []

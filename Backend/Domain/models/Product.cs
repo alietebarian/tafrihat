@@ -13,4 +13,6 @@ public class Product
     public int? DiscountPrice { get; set; }
     public Guid? ComplexId { get; set; }
     public Complex? Complex { get; set; }
+
+    public ICollection<BasketItem> CartItems { get; set; } = new List<BasketItem>();
 }
