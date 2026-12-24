@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+using Application.Interface;
+using Application.Interfaces;
 using Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -9,6 +10,7 @@ public static class InfrastructureServiceRegistration
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services)
     {
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
         return services;

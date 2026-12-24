@@ -81,6 +81,7 @@ builder.Services
             };
     });
 JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddInfrastructure();
 builder.Services.AddApplication();
 builder.Services.AddAuthorization();
