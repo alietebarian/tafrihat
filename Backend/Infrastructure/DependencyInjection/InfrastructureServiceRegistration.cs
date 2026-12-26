@@ -12,7 +12,9 @@ public static class InfrastructureServiceRegistration
     {
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+        services.AddScoped<IFileService, FileService>();
 
         return services;
     }
 }
+

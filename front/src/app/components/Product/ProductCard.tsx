@@ -1,3 +1,5 @@
+import { getImageUrl } from "../../../lib/utils/getImageUrl"
+
 interface ProductCardProps {
   image: string
   title: string
@@ -26,7 +28,7 @@ export default function ProductCard({
       {/* تصویر */}
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         <img
-          src={image}
+          src={getImageUrl(image)}
           alt={title}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

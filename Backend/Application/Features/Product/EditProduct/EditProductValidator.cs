@@ -10,10 +10,6 @@ public class EditProductValidator : AbstractValidator<EditProductCommand>
             .NotEmpty()
             .WithMessage("شناسه محصول الزامی است.");
 
-        RuleFor(x => x.Image)
-            .NotEmpty()
-            .WithMessage("تصویر محصول الزامی است.");
-
         RuleFor(x => x.Title)
             .NotEmpty()
             .WithMessage("عنوان محصول الزامی است.")

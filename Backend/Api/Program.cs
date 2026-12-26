@@ -92,6 +92,7 @@ builder.Services
     .AddDefaultTokenProviders();
 
 var app = builder.Build();
+app.UseStaticFiles();
 
 using (var scope = app.Services.CreateScope())
 {
@@ -111,7 +112,7 @@ using (var scope = app.Services.CreateScope())
 app.UseCors(x =>
     x.AllowAnyHeader()
     .AllowAnyMethod()
-    .WithOrigins("http://localhost:3000")
+    .WithOrigins("http://localhost:3100")
 );
 
 if (app.Environment.IsDevelopment())

@@ -4,6 +4,8 @@ import { useProduct } from "../lib/hooks/product/useProduct";
 import ProductCard from "../app/components/Product/ProductCard";
 import { useBasket } from "../lib/hooks/basket/useBasket";
 import { toast } from "sonner";
+import { useState } from "react";
+import { getImageUrl } from "../lib/utils/getImageUrl";
 
 const formatPrice = (value: number) =>
     value.toLocaleString("fa-IR", { maximumFractionDigits: 2 });
@@ -21,6 +23,8 @@ export default function ProductDetails() {
     const { addItem, addingItem } = useBasket()
 
     const { products } = useProduct();
+
+    const [ selectedImage, setSelectedImage ] = useState<string | null>(null)
 
     if (loadingProduct)
         return (
@@ -48,10 +52,15 @@ export default function ProductDetails() {
         title,
         description,
         image,
+        imageList,
         price,
         hasDiscount,
         discountPrice,
     } = product;
+
+    const allImages = [image, ...(imageList ?? [])];
+    const activeImage =
+        selectedImage && allImages.includes(selectedImage) ? selectedImage : image;
     
 
     const discount =
@@ -78,11 +87,29 @@ export default function ProductDetails() {
             {/* اطلاعات محصول */}
             <div className="panel grid gap-8 md:grid-cols-2">
 
-                <img
-                    src={image}
-                    alt={title}
-                    className="aspect-[4/3] w-full rounded-2xl bg-slate-100 object-cover"
-                />
+                <div className="flex flex-col gap-3">
+                    {/* عکس بزرگ */}
+                    <img
+                        src={getImageUrl(activeImage)}
+                        alt={title}
+                        className="aspect-[4/3] w-full rounded-2xl bg-slate-100 object-cover"
+                    />
+
+                    {/* عکس‌های کوچک */}
+                    {allImages.length > 1 && (
+                        <div className="flex gap-2 overflow-x-auto">
+                            {allImages.map((path) => (
+                                <img
+                                    key={path}
+                                    src={getImageUrl(path)}
+                                    alt={title}
+                                    onClick={() => setSelectedImage(path)}
+                                    className="h-16 w-20 cursor-pointer rounded-lg object-cover"
+                                />
+                            ))}
+                        </div>
+                    )}
+                </div>
 
                 <div className="flex flex-col gap-4">
 

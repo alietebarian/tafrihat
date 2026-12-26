@@ -36,25 +36,17 @@ public class ComplexController : BaseApiController
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateComplex([FromBody] CreateComplexCommand command)
+    public async Task<IActionResult> Create([FromForm] CreateComplexCommand command)
     {
-        var complex = await _mediator.Send(command);
-
-        return Ok(complex);
+        var id = await _mediator.Send(command);
+        return Ok(new { id });
     }
 
-    [HttpPut("{id}")]
-    public async Task<IActionResult> EditComplex(Guid id, [FromForm] EditComplexDto dto)
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Edit(Guid id, [FromForm] EditComplexCommand command)
     {
-        var command = new EditComplexCommand(
-            id,
-            dto.Image,
-            dto.Title,
-            dto.Description
-        );
-
-        await _mediator.Send(command);
-        return Ok(command);
+        await _mediator.Send(command with { Id = id });
+        return NoContent();
     }
 
     [HttpDelete("{id}")]

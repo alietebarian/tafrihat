@@ -7,8 +7,12 @@ public class CreateProductValidator : AbstractValidator<CreateProductCommand>
     public CreateProductValidator()
     {
         RuleFor(x => x.Image)
-            .NotEmpty()
+            .NotNull()
             .WithMessage("تصویر محصول الزامی است.");
+
+        RuleFor(x => x.Stock)
+            .GreaterThanOrEqualTo(0)
+            .WithMessage("موجودی محصول نمی‌تواند منفی باشد.");
 
         RuleFor(x => x.Title)
             .NotEmpty()

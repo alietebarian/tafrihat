@@ -11,6 +11,6 @@ export default defineConfig({
   },
   plugins: [react(), babel({ presets: [reactCompilerPreset()] }), tailwindcss()],
   server: {
-    port: 3000,
+    port: 3100,
   },
 });

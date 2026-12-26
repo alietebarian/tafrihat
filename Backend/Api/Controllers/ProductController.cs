@@ -32,42 +32,56 @@ public class ProductController : BaseApiController
         return Ok(result);
     }
 
+    //[HttpPost]
+    //public async Task<IActionResult> CreateProduct([FromForm] CreateProductDto dto)
+    //{
+    //    var command = new CreateProductCommand(
+    //        //"product image string",
+    //        dto.Image,
+    //        dto.Title,
+    //        dto.Description,
+    //        dto.Price,
+    //        dto.CategoryName,
+    //        dto.ComplexTitle,
+    //        dto.HasDiscount,
+    //        dto.DiscountPrice
+    //    );
+
+    //    var productId = await _mediator.Send(command);
+
+    //    return Ok(new { id = productId  });
+    //}
+
     [HttpPost]
-    public async Task<IActionResult> CreateProduct([FromForm] CreateProductDto dto)
+    public async Task<IActionResult> Create([FromForm] CreateProductCommand command)
     {
-        var command = new CreateProductCommand(
-            //"product image string",
-            dto.Image,
-            dto.Title,
-            dto.Description,
-            dto.Price,
-            dto.CategoryName,
-            dto.ComplexTitle,
-            dto.HasDiscount,
-            dto.DiscountPrice
-        );
-
-        var productId = await _mediator.Send(command);
-
-        return Ok(new { id = productId  });
+        var id = await _mediator.Send(command);
+        return Ok(new { id });
     }
 
-    [HttpPut("{id}")]
-    public async Task<IActionResult> EditProduct(Guid id, [FromForm] EditProductDto dto)
-    {
-        var command = new EditProductCommand(
-            id,
-            dto.Image,
-            dto.Title,
-            dto.Description,
-            dto.CategoryId,
-            dto.ComplexId,
-            dto.Price,
-            dto.HasDiscount,
-            dto.DiscountPrice
-        );
+    //[HttpPut("{id}")]
+    //public async Task<IActionResult> EditProduct(Guid id, [FromForm] EditProductDto dto)
+    //{
+    //    var command = new EditProductCommand(
+    //        id,
+    //        dto.Image,
+    //        dto.Title,
+    //        dto.Description,
+    //        dto.CategoryId,
+    //        dto.ComplexId,
+    //        dto.Price,
+    //        dto.HasDiscount,
+    //        dto.DiscountPrice
+    //    );
 
-        await _mediator.Send(command);
+    //    await _mediator.Send(command);
+    //    return NoContent();
+    //}
+
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Edit(Guid id, [FromForm] EditProductCommand command)
+    {
+        await _mediator.Send(command with { Id = id });
         return NoContent();
     }
 

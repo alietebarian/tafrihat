@@ -9,10 +9,9 @@ public class CreateComplexValidator : AbstractValidator<CreateComplexCommand>
     public CreateComplexValidator()
     {
         RuleFor(x => x.Image)
-            .NotEmpty()
-            .WithMessage("تصویر مجموعه الزامی است.")
-            .MaximumLength(500)
-            .WithMessage("آدرس تصویر نمی‌تواند بیشتر از ۵۰۰ کاراکتر باشد.");
+            .NotNull()
+            .WithMessage("تصویر مجموعه الزامی است.");
+
 
         RuleFor(x => x.Title)
             .NotEmpty()

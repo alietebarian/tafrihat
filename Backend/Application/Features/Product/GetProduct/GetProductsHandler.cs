@@ -21,6 +21,7 @@ public class GetProductsHandler : IRequestHandler<GetProductQuery, List<GetProdu
             {
                 Id = x.Id,
                 Image = x.Image,
+                ImageList = x.ImageList,
                 Title = x.Title,
                 Description = x.Description,
                 CategoryId = x.CategoryId,
@@ -28,6 +29,7 @@ public class GetProductsHandler : IRequestHandler<GetProductQuery, List<GetProdu
                 ComplexId = x.ComplexId,
                 ComplexTitle = x.Complex != null ? x.Complex.Title : null,
                 Price = x.Price,
+                Stock = x.Stock,
                 HasDiscount = x.HasDiscount,
                 DiscountPrice = x.DiscountPrice
             })

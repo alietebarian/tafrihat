@@ -44,16 +44,17 @@ export interface Category {
 export interface Product {
   id: string;
   image: string;
+  imageList?: string[] | null;
   title: string;
   description: string;
-  productName: string;
   categoryId: string;
+  categoryName: string;
   complexId?: string | null;
   complexTitle?: string | null;
-
   price: number;
+  stock: number;
   hasDiscount: boolean;
-  discountPrice: number;
+  discountPrice?: number | null;
 }
 
 export interface Complex {
