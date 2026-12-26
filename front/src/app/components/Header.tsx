@@ -151,7 +151,7 @@ function Header() {
 
               {/* سبد خرید */}
               <Link
-                to="/cart"
+                to="/basket"
                 aria-label="سبد خرید"
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 active:scale-95"
               >

@@ -6,9 +6,9 @@ export const useBasket = () => {
     const queryClient = useQueryClient()
 
   const {
-    data: Basket,
+    data: basket,
     isLoading: loadingBasket,
-    isError: errorGetingBasket,
+    isError: errorGettingBasket,
   } = useQuery<Basket>({
     queryKey: ["basket"],
     queryFn: async () => {
@@ -47,9 +47,9 @@ export const useBasket = () => {
 
 
   return {
-    Basket,
+    basket,
     loadingBasket,
-    errorGetingBasket,
+    errorGettingBasket,
     addItem,
     addingItem,
     clearBasket,
@@ -57,6 +57,6 @@ export const useBasket = () => {
     updateItem,
     updatingItem,
     removeItem,
-    removingItem
+    removingItem,
   };
 };

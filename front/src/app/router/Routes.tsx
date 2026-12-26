@@ -5,13 +5,13 @@ import LoginPage from '../../pages/LoginPage'
 import RegisterPage from '../../pages/RegisterPage'
 import AuthLayout from '../layout/AuthLayout'
 import ProtectedRootes from './ProtectedRootes'
-import Cart from '../../pages/Cart'
 import Profile from '../../pages/Profile'
 import CategoryDetails from '../../pages/CategoryDetails'
 import ProductDetails from '../../pages/ProductDetails'
 import ComplexDetails from '../../pages/ComplexDetails'
 import PdoructsPage from '../../pages/PdoructsPage'
 import ContactPage from '../../pages/ContactPage'
+import Basket from '../../pages/Basket'
 
 export default function AppRoutes() {
     return (
@@ -34,7 +34,7 @@ export default function AppRoutes() {
 
             {/* private routes */}
             <Route element={<ProtectedRootes/>}>
-                <Route path="/cart" element={<Cart />} />
+                <Route path="/basket" element={<Basket />} />
                 <Route path='/profile' element={<Profile/>}/>
             </Route>
         </Routes>
