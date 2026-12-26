@@ -24,6 +24,13 @@ export default function AppRoutes() {
                 <Route path='/complex/:complexId' element={<ComplexDetails />} />
                 <Route path='/products' element={<PdoructsPage />} />
                 <Route path='/contact' element={<ContactPage />} />
+
+                {/* private routes */}
+                <Route element={<ProtectedRootes />}>
+                    <Route path="/basket" element={<Basket />} />
+                    <Route path='/profile' element={<Profile />} />
+                </Route>
+
             </Route>
 
             {/* Authentication */}
@@ -32,11 +39,6 @@ export default function AppRoutes() {
                 <Route path="/register" element={<RegisterPage />} />
             </Route>
 
-            {/* private routes */}
-            <Route element={<ProtectedRootes/>}>
-                <Route path="/basket" element={<Basket />} />
-                <Route path='/profile' element={<Profile/>}/>
-            </Route>
         </Routes>
     )
 }
