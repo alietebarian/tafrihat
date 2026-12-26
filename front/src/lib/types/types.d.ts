@@ -23,7 +23,7 @@ export interface AuthUser {
   userId: string;
   fullName: string;
   email: string;
-  role: string
+  role: string;
 }
 
 export interface AuthContextType {
@@ -65,3 +65,27 @@ export interface Complex {
   products: Product[];
 }
 
+export interface Basket {
+  id: string;
+  totalPrice: number;
+  items: BasketItem[];
+}
+
+export interface BasketItem {
+  id: string;
+  productId: string;
+  productName: string;
+  price: number;
+  quantity: number;
+  total: number;
+}
+
+export interface AddBasketItemRequest {
+  productId: string;
+  quantity: number;
+}
+
+export interface UpdateBasketItemRequest {
+  id: string; // آیدی BasketItem، نه Product
+  quantity: number;
+}

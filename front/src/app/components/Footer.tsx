@@ -26,7 +26,7 @@ const contactItems = [
 
 const footerLinks = [
   { title: "صفحه اصلی", to: "/" },
-  { title: "لیست تفریحات", to: "/activities" },
+  { title: "لیست تفریحات", to: "/products" },
   { title: "ارتباط با ما", to: "/contact" },
   { title: "درباره ما", to: "/about" },
   { title: "قوانین و مقررات", to: "/rules" },

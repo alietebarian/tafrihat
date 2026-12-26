@@ -2,6 +2,8 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useProduct } from "../lib/hooks/product/useProduct";
 import ProductCard from "../app/components/Product/ProductCard";
+import { useBasket } from "../lib/hooks/basket/useBasket";
+import { toast } from "sonner";
 
 const formatPrice = (value: number) =>
     value.toLocaleString("fa-IR", { maximumFractionDigits: 2 });
@@ -15,6 +17,8 @@ export default function ProductDetails() {
         loadingProduct,
         errorLoadingProduct,
     } = useProduct(productId);
+
+    const { addItem, addingItem } = useBasket()
 
     const { products } = useProduct();
 
@@ -40,6 +44,7 @@ export default function ProductDetails() {
         );
 
     const {
+        id,
         title,
         description,
         image,
@@ -47,6 +52,7 @@ export default function ProductDetails() {
         hasDiscount,
         discountPrice,
     } = product;
+    
 
     const discount =
         hasDiscount && discountPrice != null
@@ -106,8 +112,15 @@ export default function ProductDetails() {
 
                     <button
                         className="btn-primary mt-auto h-12"
+                        disabled= {addingItem}
+                        onClick={() => addItem({productId: id, quantity: 1},
+                            {
+                                onSuccess: () => toast.success("به سبد خرید اضافه شد"),
+                                onError: () => toast.error("افزودن به سبد ناموفق بود"),
+                            }
+                        )}
                     >
-                        خرید بلیط
+                        {addingItem ? "در حال افزودن..." : "خرید بلیط"}
                     </button>
 
                 </div>
