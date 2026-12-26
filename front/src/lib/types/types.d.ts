@@ -74,6 +74,7 @@ export interface Basket {
 
 export interface BasketItem {
   id: string;
+  image: string
   productId: string;
   productName: string;
   price: number;

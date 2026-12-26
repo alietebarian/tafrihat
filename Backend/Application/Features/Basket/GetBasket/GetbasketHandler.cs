@@ -40,6 +40,7 @@ public class GetbasketHandler : IRequestHandler<GetbasketQuery, BasketDto>
             Items = basket.Items.Select(x => new BasketItemDto
             {
                 Id = x.Id,
+                Image = x.Product.Image,
                 ProductId = x.ProductId,
                 ProductName = x.Product.Title,
                 Price = x.Product.Price,

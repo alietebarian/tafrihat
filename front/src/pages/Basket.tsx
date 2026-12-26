@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { useBasket } from "../lib/hooks/basket/useBasket";
+import { getImageUrl } from "../lib/utils/getImageUrl";
 
 const formatPrice = (value: number) =>
   value.toLocaleString("fa-IR", { maximumFractionDigits: 2 });
@@ -80,16 +81,27 @@ console.log(basket);
               key={item.id}
               className="flex flex-col gap-4 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
             >
-              <div className="flex flex-col gap-1">
-                <Link
-                  to={`/products/${item.productId}`}
-                  className="font-bold text-slate-800 hover:text-brand-600"
-                >
-                  {item.productName}
+              <div className="flex min-w-0 items-center gap-4">
+                <Link to={`/products/${item.productId}`} className="shrink-0">
+                  <img
+                    src={getImageUrl(item.image)}
+                    alt={item.productName}
+                    loading="lazy"
+                    className="h-20 w-24 rounded-xl bg-slate-100 object-cover"
+                  />
                 </Link>
-                <span className="text-sm text-slate-500">
-                  قیمت هر بلیط: {formatPrice(item.price)}
-                </span>
+
+                <div className="flex min-w-0 flex-col gap-1">
+                  <Link
+                    to={`/products/${item.productId}`}
+                    className="line-clamp-2 font-bold text-slate-800 hover:text-brand-600"
+                  >
+                    {item.productName}
+                  </Link>
+                  <span className="text-sm text-slate-500">
+                    قیمت هر بلیط: {formatPrice(item.price)}
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
